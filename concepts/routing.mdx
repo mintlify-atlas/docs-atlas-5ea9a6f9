@@ -1,0 +1,323 @@
+---
+title: "Routing Configuration"
+description: "Understanding navigation and routing in the Mascota Feliz application"
+---
+
+## Overview
+
+Mascota Feliz uses Angular Router for client-side navigation. The routing system allows users to navigate between different views without full page reloads, creating a smooth single-page application experience.
+
+## Root Routing Configuration
+
+The main routing configuration is defined in `app-routing.module.ts`:
+
+```typescript app-routing.module.ts
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { CrearUsuarioComponent } from './modulos/administracion/usuarios/crear-usuario/crear-usuario.component';
+
+const routes: Routes = [
+  // Redirect to home page
+  {
+    path: ' ',
+    redirectTo: '/inicio',
+    pathMatch: 'full'
+  },
+  // User creation route
+  {
+    path: 'crear-usuario',
+    component: CrearUsuarioComponent
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+
+<Note>
+The root module uses `RouterModule.forRoot(routes)` to register the router service and configure the routes. Feature modules use `RouterModule.forChild(routes)` instead.
+</Note>
+
+## Routing Architecture
+
+The application uses a hierarchical routing structure:
+
+```
+Root Routes (app-routing.module.ts)
+├── / (redirect to /inicio)
+├── /crear-usuario
+└── Feature Module Routes
+    ├── Administración Routes
+    ├── Seguridad Routes
+    └── Pedidos Routes
+```
+
+## Feature Module Routing
+
+Each feature module has its own routing module:
+
+### Administration Routing
+
+```typescript administracion-routing.module.ts
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+const routes: Routes = [];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class AdministracionRoutingModule { }
+```
+
+<Info>
+Feature module routes are currently empty arrays, ready to be populated with component routes as the application grows.
+</Info>
+
+### Security Routing
+
+```typescript seguridad-routing.module.ts
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+const routes: Routes = [];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class SeguridadRoutingModule { }
+```
+
+### Orders Routing
+
+```typescript pedidos-routing.module.ts
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+const routes: Routes = [];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class PedidosRoutingModule { }
+```
+
+## Route Configuration Options
+
+Angular Router supports various configuration options:
+
+<Tabs>
+  <Tab title="Basic Route">
+    ```typescript
+    {
+      path: 'crear-usuario',
+      component: CrearUsuarioComponent
+    }
+    ```
+    Maps a URL path directly to a component.
+  </Tab>
+  <Tab title="Redirect">
+    ```typescript
+    {
+      path: ' ',
+      redirectTo: '/inicio',
+      pathMatch: 'full'
+    }
+    ```
+    Redirects one path to another. The `pathMatch: 'full'` ensures exact matching.
+  </Tab>
+  <Tab title="Lazy Loading">
+    ```typescript
+    {
+      path: 'admin',
+      loadChildren: () => import('./modulos/administracion/administracion.module')
+        .then(m => m.AdministracionModule)
+    }
+    ```
+    Loads the module only when the route is accessed.
+  </Tab>
+  <Tab title="Route Parameters">
+    ```typescript
+    {
+      path: 'usuario/:id',
+      component: EditarUsuarioComponent
+    }
+    ```
+    Dynamic segments in the URL (e.g., `/usuario/123`).
+  </Tab>
+</Tabs>
+
+## Navigation in Templates
+
+### RouterLink Directive
+
+The navbar component uses `routerLink` for navigation:
+
+```html
+<a routerLink="/inicio" routerLinkActive="active">Inicio</a>
+<a routerLink="/crear-usuario" routerLinkActive="active">Regístrate</a>
+<a routerLink="/login" routerLinkActive="active">Login</a>
+```
+
+<Info>
+`routerLinkActive` adds a CSS class when the route is active, useful for highlighting the current page in navigation menus.
+</Info>
+
+### Router Outlet
+
+The root component includes a `<router-outlet>` where routed components are displayed:
+
+```html app.component.html
+<app-navbar></app-navbar>
+<router-outlet></router-outlet>
+<app-footer></app-footer>
+```
+
+## Programmatic Navigation
+
+Navigate from TypeScript code using the `Router` service:
+
+```typescript
+import { Router } from '@angular/router';
+
+export class MyComponent {
+  constructor(private router: Router) {}
+  
+  navigateToUser() {
+    this.router.navigate(['/crear-usuario']);
+  }
+  
+  navigateWithParams() {
+    this.router.navigate(['/usuario', userId]);
+  }
+  
+  navigateWithQueryParams() {
+    this.router.navigate(['/buscar-usuario'], {
+      queryParams: { search: 'john' }
+    });
+  }
+}
+```
+
+## Route Guards
+
+Route guards protect routes from unauthorized access:
+
+<Tabs>
+  <Tab title="CanActivate">
+    Determines if a route can be activated.
+    
+    ```typescript
+    {
+      path: 'admin',
+      component: AdminComponent,
+      canActivate: [AuthGuard]
+    }
+    ```
+  </Tab>
+  <Tab title="CanDeactivate">
+    Asks permission before leaving a route (e.g., unsaved changes warning).
+    
+    ```typescript
+    {
+      path: 'crear-usuario',
+      component: CrearUsuarioComponent,
+      canDeactivate: [UnsavedChangesGuard]
+    }
+    ```
+  </Tab>
+  <Tab title="CanLoad">
+    Prevents lazy loading of a module.
+    
+    ```typescript
+    {
+      path: 'admin',
+      loadChildren: () => import('./admin/admin.module'),
+      canLoad: [AuthGuard]
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Warning>
+Currently, the application doesn't implement route guards. For production use, add authentication guards to protect admin routes and other sensitive areas.
+</Warning>
+
+## Route Resolution
+
+Use resolvers to pre-fetch data before a route activates:
+
+```typescript
+{
+  path: 'usuario/:id',
+  component: EditarUsuarioComponent,
+  resolve: {
+    usuario: UsuarioResolver
+  }
+}
+```
+
+## Best Practices
+
+<Steps>
+  <Step title="Use feature module routing">
+    Keep feature routes in their own routing modules for better organization.
+  </Step>
+  <Step title="Implement lazy loading">
+    Load feature modules on-demand to improve initial load time.
+  </Step>
+  <Step title="Add route guards">
+    Protect sensitive routes with authentication and authorization guards.
+  </Step>
+  <Step title="Use path parameters">
+    For dynamic routes like `/usuario/:id` instead of query parameters.
+  </Step>
+  <Step title="Configure redirects">
+    Handle default routes and invalid URLs with redirects and wildcards.
+  </Step>
+</Steps>
+
+## Common Routing Patterns
+
+### Wildcard Route (404 Page)
+
+```typescript
+{
+  path: '**',
+  component: NotFoundComponent
+}
+```
+
+<Note>
+Wildcard routes should always be the last route in the configuration since routes are matched in order.
+</Note>
+
+### Child Routes
+
+```typescript
+{
+  path: 'admin',
+  component: AdminLayoutComponent,
+  children: [
+    { path: 'usuarios', component: UsuariosComponent },
+    { path: 'productos', component: ProductosComponent }
+  ]
+}
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Module Organization" icon="folder-tree" href="/concepts/modules">
+    Learn about feature modules
+  </Card>
+  <Card title="Component Overview" icon="cube" href="/components/overview">
+    Explore available components
+  </Card>
+</CardGroup>

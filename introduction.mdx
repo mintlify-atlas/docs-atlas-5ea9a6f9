@@ -1,0 +1,135 @@
+---
+title: Introduction
+description: Welcome to Mascota Feliz - A comprehensive Angular application for pet care management
+---
+
+## Welcome to Mascota Feliz
+
+Mascota Feliz is a modern Angular 14 application designed for managing pet care services, products, and orders. Built with Angular's latest features and best practices, this application provides a robust platform for pet store administration and customer management.
+
+## What is Mascota Feliz?
+
+Mascota Feliz (Happy Pet) is a full-featured web application that helps pet care businesses manage their operations efficiently. The application provides comprehensive modules for:
+
+<CardGroup cols={2}>
+  <Card title="User Management" icon="users">
+    Complete CRUD operations for managing users, roles, and permissions with secure authentication
+  </Card>
+  <Card title="Product Catalog" icon="box">
+    Manage pet products inventory with create, read, update, and delete capabilities
+  </Card>
+  <Card title="Order Processing" icon="shopping-cart">
+    Handle and assign customer orders with an intuitive order management system
+  </Card>
+  <Card title="Security Module" icon="shield">
+    Built-in authentication, password recovery, and password change functionality
+  </Card>
+</CardGroup>
+
+## Key Features
+
+### Modular Architecture
+
+The application follows Angular's modular design pattern with three main feature modules:
+
+- **Administracion Module**: Handles user and product administration
+- **Seguridad Module**: Manages authentication, authorization, and password operations
+- **Pedidos Module**: Processes and assigns customer orders
+
+### Component Structure
+
+Mascota Feliz uses a well-organized component hierarchy:
+
+```typescript
+app/
+├── plantilla/
+│   ├── navbar/          // Navigation bar component
+│   ├── footer/          // Footer component
+│   └── inicio/          // Home page component
+├── modulos/
+│   ├── administracion/  // Admin module
+│   │   ├── usuarios/    // User management
+│   │   └── productos/   // Product management
+│   ├── seguridad/       // Security module
+│   │   ├── identificacion/
+│   │   ├── recuperar-clave/
+│   │   └── cambiar-clave/
+│   └── pedidos/         // Orders module
+│       └── asignar-pedido/
+```
+
+### Technology Stack
+
+Mascota Feliz is built with modern web technologies:
+
+<CardGroup cols={3}>
+  <Card title="Angular 14.1" icon="angular">
+    Latest Angular framework with improved performance and developer experience
+  </Card>
+  <Card title="TypeScript 4.7" icon="code">
+    Type-safe development with the latest TypeScript features
+  </Card>
+  <Card title="RxJS 7.5" icon="sync">
+    Reactive programming with observables for handling asynchronous operations
+  </Card>
+</CardGroup>
+
+## Core Dependencies
+
+The application leverages these Angular core packages:
+
+- `@angular/core` - Core Angular framework
+- `@angular/router` - Client-side routing and navigation
+- `@angular/forms` - Reactive and template-driven forms
+- `@angular/animations` - Animation support for smooth UI transitions
+- `@angular/common` - Common Angular directives and pipes
+
+## Development Tools
+
+Mascota Feliz includes comprehensive development tooling:
+
+- **Angular CLI 14.1.1**: Command-line interface for development workflow
+- **Karma & Jasmine**: Unit testing framework with test runners
+- **TypeScript Compiler**: Strong typing and modern JavaScript features
+- **Angular DevKit**: Build optimization and development server
+
+## Project Configuration
+
+<Note>
+  The project uses Angular CLI version 14.1.1 and follows the standard Angular project structure with TypeScript strict mode enabled for enhanced code quality.
+</Note>
+
+Key configuration highlights:
+
+- **Output Path**: `dist/frontend-mascota`
+- **Source Root**: `src/`
+- **Component Prefix**: `app`
+- **Build Configurations**: Production and development modes with optimized bundle sizes
+- **Budget Limits**: 500kb warning, 1mb error for initial bundle
+
+## Who Should Use This Documentation?
+
+This documentation is designed for:
+
+- **Developers** setting up the development environment
+- **Contributors** looking to understand the application architecture
+- **DevOps Engineers** deploying the application to production
+- **Team Members** maintaining and extending the application
+
+## Next Steps
+
+<Steps>
+  <Step title="Install Dependencies">
+    Follow the [installation guide](/installation) to set up your development environment
+  </Step>
+  <Step title="Quick Start">
+    Get the application running with our [quickstart guide](/quickstart)
+  </Step>
+  <Step title="Explore Modules">
+    Learn about the different modules and features available in the application
+  </Step>
+</Steps>
+
+<Warning>
+  Mascota Feliz requires Node.js 14.x or higher and Angular CLI 14.x. Make sure your development environment meets these requirements before proceeding.
+</Warning>

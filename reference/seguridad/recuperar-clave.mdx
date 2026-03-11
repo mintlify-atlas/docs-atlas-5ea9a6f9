@@ -1,0 +1,127 @@
+---
+title: 'RecuperarClaveComponent'
+description: 'Component for password recovery and reset functionality'
+icon: 'lock-open'
+---
+
+## Overview
+
+The `RecuperarClaveComponent` provides the user interface for users who have forgotten their passwords to initiate a password recovery process. This component typically collects the user's email or username and triggers a password reset flow.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" default="app-recuperar-clave">
+  Component selector used in templates
+</ParamField>
+
+<ParamField path="templateUrl" type="string" default="./recuperar-clave.component.html">
+  Path to the component's HTML template
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" default="['./recuperar-clave.component.css']">
+  Array of stylesheet paths for component styling
+</ParamField>
+
+## Component Class
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-recuperar-clave',
+  templateUrl: './recuperar-clave.component.html',
+  styleUrls: ['./recuperar-clave.component.css']
+})
+export class RecuperarClaveComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Initializes the component after Angular first displays the data-bound properties and sets the component's input properties.
+
+```typescript
+ngOnInit(): void {
+}
+```
+
+<Note>
+  This component is currently in its initial scaffolded state. In a complete implementation, this hook would typically initialize a reactive form for collecting the user's email or username, and set up validation rules.
+</Note>
+
+## Template
+
+```html
+<p>recuperar-clave works!</p>
+```
+
+<Warning>
+  The template is currently showing the default generated content. A production implementation should include:
+  - Email or username input field
+  - Form validation and error messages
+  - Submit button with loading states
+  - Success message with instructions
+  - Link back to login page
+  - CAPTCHA or similar anti-abuse mechanism
+</Warning>
+
+## Usage
+
+```html
+<app-recuperar-clave></app-recuperar-clave>
+```
+
+## Security Considerations
+
+<Warning>
+  When implementing password recovery functionality, ensure:
+  - Never confirm whether an email/username exists in the system
+  - Generate secure, time-limited, single-use reset tokens
+  - Send reset links via email, never display them on screen
+  - Implement rate limiting to prevent abuse
+  - Use CAPTCHA to prevent automated attacks
+  - Set token expiration (typically 15-60 minutes)
+  - Invalidate token after successful password reset
+  - Log all recovery attempts for security monitoring
+  - Send notification to user's email when recovery is initiated
+</Warning>
+
+<Note>
+  Security best practice: Always show the same success message whether the account exists or not, to prevent account enumeration attacks.
+</Note>
+
+## Typical Recovery Flow
+
+1. User enters email/username
+2. System validates input format
+3. Backend generates secure reset token
+4. Email sent with reset link (if account exists)
+5. User clicks link and enters new password
+6. Password is updated and sessions invalidated
+7. User is redirected to login
+
+<Note>
+  Consider implementing security questions or alternative verification methods for additional security layers.
+</Note>
+
+## Related Components
+
+- [IdentificacionComponent](/reference/seguridad/identificacion) - User login functionality
+- [CambiarClaveComponent](/reference/seguridad/cambiar-clave) - Password change functionality
+
+## File Location
+
+```
+src/app/modulos/seguridad/recuperar-clave/
+├── recuperar-clave.component.ts
+├── recuperar-clave.component.html
+└── recuperar-clave.component.css
+```

@@ -1,0 +1,120 @@
+---
+title: Development Setup
+description: Setting up your development environment for Mascota Feliz
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed on your system:
+
+- **Node.js** (v14 or higher recommended)
+- **npm** (comes with Node.js)
+- **Angular CLI** v14.1.1
+
+## Installation
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the Mascota Feliz repository to your local machine:
+    
+    ```bash
+    git clone <repository-url>
+    cd frontend-mascota
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all required npm packages:
+    
+    ```bash
+    npm install
+    ```
+    
+    This will install all dependencies listed in `package.json`, including:
+    - Angular 14.1.0 and related packages
+    - RxJS 7.5.0
+    - Development tools (Karma, Jasmine, TypeScript)
+  </Step>
+
+  <Step title="Install Angular CLI globally (optional)">
+    If you don't have Angular CLI installed globally, you can install it:
+    
+    ```bash
+    npm install -g @angular/cli@14.1.1
+    ```
+    
+    Alternatively, use the local CLI via `npm run ng`.
+  </Step>
+
+  <Step title="Verify installation">
+    Verify that everything is set up correctly:
+    
+    ```bash
+    ng version
+    ```
+    
+    You should see Angular CLI version 14.1.1 and Angular version 14.1.0.
+  </Step>
+</Steps>
+
+## Development Server
+
+Start the development server:
+
+```bash
+npm start
+```
+
+Or using Angular CLI directly:
+
+```bash
+g serve
+```
+
+The application will be available at `http://localhost:4200/`. The dev server automatically reloads when you make changes to source files.
+
+## Project Structure
+
+The project follows Angular's standard structure:
+
+```
+frontend-mascota/
+├── src/
+│   ├── app/              # Application components and modules
+│   ├── assets/           # Static assets (images, etc.)
+│   ├── environments/     # Environment configurations
+│   ├── index.html        # Main HTML file
+│   ├── main.ts          # Application entry point
+│   ├── polyfills.ts     # Polyfills for browser compatibility
+│   ├── styles.css       # Global styles
+│   └── test.ts          # Test configuration
+├── angular.json         # Angular CLI configuration
+├── karma.conf.js        # Karma test runner configuration
+├── package.json         # npm dependencies and scripts
+└── tsconfig.json        # TypeScript configuration
+```
+
+## IDE Setup
+
+### Visual Studio Code
+
+Recommended extensions:
+- Angular Language Service
+- ESLint
+- Prettier
+- Angular Snippets
+
+### WebStorm
+
+WebStorm has built-in Angular support. Enable TypeScript language service in the settings.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Building" icon="hammer" href="/development/building">
+    Learn how to build the application for different environments
+  </Card>
+  <Card title="Testing" icon="vial" href="/development/testing">
+    Run tests and generate coverage reports
+  </Card>
+</CardGroup>

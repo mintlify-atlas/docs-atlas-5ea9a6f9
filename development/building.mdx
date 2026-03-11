@@ -1,0 +1,180 @@
+---
+title: Building the Application
+description: Build configurations and commands for Mascota Feliz
+---
+
+## Build Commands
+
+The application supports multiple build configurations for different environments and use cases.
+
+<CodeGroup>
+```bash Development Build
+npm run build
+```
+
+```bash Production Build
+ng build --configuration production
+```
+
+```bash Watch Mode
+npm run watch
+```
+</CodeGroup>
+
+## Build Configurations
+
+### Development Configuration
+
+The development build is optimized for debugging and fast iteration:
+
+```bash
+ng build --configuration development
+```
+
+**Configuration options:**
+- `buildOptimizer`: `false` - Disables build optimizer for faster builds
+- `optimization`: `false` - No code optimization
+- `vendorChunk`: `true` - Separates vendor code into its own chunk
+- `extractLicenses`: `false` - Doesn't extract license information
+- `sourceMap`: `true` - Generates source maps for debugging
+- `namedChunks`: `true` - Uses readable names for chunks
+
+### Production Configuration
+
+The production build is optimized for performance and size:
+
+```bash
+ng build --configuration production
+```
+
+**Configuration options:**
+- **Output hashing**: `all` - Adds content hashes to filenames for cache busting
+- **Environment file replacement**: Uses `environment.prod.ts` instead of `environment.ts`
+- **Build budgets**: Enforces size limits to prevent bundle bloat
+
+#### Build Budgets
+
+The production build enforces the following size limits:
+
+| Type | Warning | Error |
+|------|---------|-------|
+| Initial bundle | 500 KB | 1 MB |
+| Component styles | 2 KB | 4 KB |
+
+If your build exceeds these limits, you'll receive warnings or errors during the build process.
+
+## Build Output
+
+### Output Directory
+
+All builds output to:
+
+```
+dist/frontend-mascota/
+```
+
+The output directory contains:
+- `index.html` - Main HTML file
+- `main.[hash].js` - Application code
+- `polyfills.[hash].js` - Browser polyfills
+- `runtime.[hash].js` - Webpack runtime
+- `styles.[hash].css` - Compiled styles
+- `assets/` - Static assets
+- `favicon.ico` - Application favicon
+
+### Analyzing Build Output
+
+To analyze your bundle size and composition, you can use webpack-bundle-analyzer:
+
+```bash
+npm install --save-dev webpack-bundle-analyzer
+ng build --stats-json
+npx webpack-bundle-analyzer dist/frontend-mascota/stats.json
+```
+
+## Watch Mode
+
+For continuous development with automatic rebuilds:
+
+```bash
+npm run watch
+```
+
+This runs:
+```bash
+ng build --watch --configuration development
+```
+
+The build system watches for file changes and automatically rebuilds the application. This is useful when:
+- Testing the production-like build locally
+- Serving the built files with a separate web server
+- Debugging build-specific issues
+
+<Note>
+**Note**: Watch mode uses the development configuration for faster builds. Use `ng serve` for the best development experience with hot module replacement.
+</Note>
+
+## Build Assets
+
+The following assets are included in every build:
+
+- `src/favicon.ico`
+- `src/assets/**/*` (all files in the assets directory)
+
+### Adding Custom Assets
+
+To include additional assets in your build, modify the `assets` array in `angular.json`:
+
+```json
+"assets": [
+  "src/favicon.ico",
+  "src/assets",
+  "src/robots.txt"  // Add custom assets
+]
+```
+
+## Environment Files
+
+The application uses environment files for configuration:
+
+- **Development**: `src/environments/environment.ts`
+- **Production**: `src/environments/environment.prod.ts`
+
+The production build automatically replaces the development environment file with the production version.
+
+## Troubleshooting
+
+### Build Errors
+
+<AccordionGroup>
+  <Accordion title="Out of memory errors">
+    Increase Node.js memory limit:
+    
+    ```bash
+    NODE_OPTIONS=--max_old_space_size=4096 npm run build
+    ```
+  </Accordion>
+
+  <Accordion title="Module not found errors">
+    Clear node_modules and reinstall:
+    
+    ```bash
+    rm -rf node_modules package-lock.json
+    npm install
+    ```
+  </Accordion>
+
+  <Accordion title="Bundle size exceeds budget">
+    Analyze your bundle and:
+    - Use lazy loading for feature modules
+    - Remove unused dependencies
+    - Optimize import statements
+    - Consider code splitting
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<Card title="Testing" icon="vial" href="/development/testing">
+  Learn how to run tests and generate coverage reports
+</Card>

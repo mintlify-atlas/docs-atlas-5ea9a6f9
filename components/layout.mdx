@@ -1,0 +1,285 @@
+---
+title: 'Layout Components'
+description: 'Navigation, footer, and structural components that define the application layout'
+icon: 'table-columns'
+---
+
+## Overview
+
+The layout components (plantilla) provide the structural foundation for the Mascota Feliz application. These components define the navigation, footer, and home page that are consistent across the entire application.
+
+## Layout Components
+
+<CardGroup cols={3}>
+  <Card title="Navbar" icon="bars">
+    Top navigation bar with menu and user options
+  </Card>
+  <Card title="Footer" icon="window-minimize">
+    Bottom footer with company information
+  </Card>
+  <Card title="Home" icon="house">
+    Landing page and dashboard
+  </Card>
+</CardGroup>
+
+## NavbarComponent
+
+The main navigation component displayed at the top of every page.
+
+**Selector:** `app-navbar`
+
+**Location:** `src/app/plantilla/navbar/`
+
+**Purpose:**
+- Primary navigation menu
+- User profile access
+- Authentication status display
+- Quick action buttons
+- Responsive mobile menu
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-navbar',
+  templateUrl: './navbar.component.html',
+  styleUrls: ['./navbar.component.css']
+})
+export class NavbarComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### Navbar Features
+
+<AccordionGroup>
+  <Accordion title="Navigation Links">
+    Primary navigation items for accessing different sections:
+    - Home/Dashboard
+    - Products catalog
+    - Order management
+    - User administration
+    - Reports and analytics
+  </Accordion>
+
+  <Accordion title="User Menu">
+    Authenticated user options:
+    - Profile settings
+    - Change password
+    - Notifications
+    - Logout
+  </Accordion>
+
+  <Accordion title="Responsive Design">
+    Adaptive layout for different screen sizes:
+    - Desktop: Full horizontal menu
+    - Tablet: Condensed menu with dropdowns
+    - Mobile: Hamburger menu with drawer
+  </Accordion>
+
+  <Accordion title="Branding">
+    Company identity elements:
+    - Mascota Feliz logo
+    - Brand colors
+    - Tagline or motto
+  </Accordion>
+</AccordionGroup>
+
+## FooterComponent
+
+The footer component displayed at the bottom of every page.
+
+**Selector:** `app-footer`
+
+**Location:** `src/app/plantilla/footer/`
+
+**Purpose:**
+- Company information
+- Contact details
+- Legal links
+- Social media links
+- Copyright notice
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-footer',
+  templateUrl: './footer.component.html',
+  styleUrls: ['./footer.component.css']
+})
+export class FooterComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### Footer Sections
+
+<CardGroup cols={3}>
+  <Card title="About" icon="circle-info">
+    Company mission, history, and values
+  </Card>
+  <Card title="Contact" icon="phone">
+    Phone, email, and physical address
+  </Card>
+  <Card title="Legal" icon="gavel">
+    Privacy policy, terms of service, and disclaimers
+  </Card>
+</CardGroup>
+
+## InicioComponent
+
+The home page/landing page component.
+
+**Selector:** `app-inicio`
+
+**Location:** `src/app/plantilla/inicio/`
+
+**Purpose:**
+- Welcome dashboard
+- Featured products
+- Quick statistics
+- Recent activity
+- Call-to-action sections
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-inicio',
+  templateUrl: './inicio.component.html',
+  styleUrls: ['./inicio.component.css']
+})
+export class InicioComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### Home Page Sections
+
+<Steps>
+  <Step title="Hero Section">
+    Eye-catching banner with main messaging and primary call-to-action
+  </Step>
+  <Step title="Dashboard Overview">
+    Quick statistics and key metrics for the current user's role
+  </Step>
+  <Step title="Featured Content">
+    Highlighted products, promotions, or important announcements
+  </Step>
+  <Step title="Recent Activity">
+    Latest orders, updates, or system notifications
+  </Step>
+  <Step title="Quick Actions">
+    Shortcuts to frequently used features and tools
+  </Step>
+</Steps>
+
+## Application Root Component
+
+The root component that hosts the entire application.
+
+**Selector:** `app-root`
+
+**Location:** `src/app/app.component.ts`
+
+```typescript
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'FrontendMascota';
+}
+```
+
+The root component typically contains:
+- Router outlet for page navigation
+- Navbar component
+- Main content area
+- Footer component
+
+## Layout Structure
+
+The typical page structure uses these layout components:
+
+```html
+<app-root>
+  <app-navbar></app-navbar>
+  
+  <main>
+    <router-outlet></router-outlet>
+    <!-- Page content loads here -->
+  </main>
+  
+  <app-footer></app-footer>
+</app-root>
+```
+
+## Styling and Theming
+
+Layout components share common styling:
+
+- **Consistent Colors:** Brand colors applied across all layout components
+- **Typography:** Uniform font families and sizes
+- **Spacing:** Standard padding and margins
+- **Responsive Breakpoints:** Mobile-first design approach
+
+## Layout Patterns
+
+<CardGroup cols={2}>
+  <Card title="Fixed Header" icon="thumbtack">
+    Navbar remains visible when scrolling for easy navigation access
+  </Card>
+  <Card title="Sticky Footer" icon="down-long">
+    Footer stays at the bottom even on short pages
+  </Card>
+  <Card title="Responsive Grid" icon="table-cells">
+    Flexible layout that adapts to different screen sizes
+  </Card>
+  <Card title="Content Container" icon="square">
+    Maximum width container for optimal readability
+  </Card>
+</CardGroup>
+
+## Component Communication
+
+Layout components communicate with the application through:
+
+- **Event Emitters:** For user actions (logout, menu clicks)
+- **Services:** For shared state (authentication status)
+- **Router:** For navigation between pages
+- **Observables:** For reactive data updates
+
+## Accessibility
+
+Layout components implement accessibility best practices:
+
+- Semantic HTML elements (`<nav>`, `<main>`, `<footer>`)
+- ARIA labels for screen readers
+- Keyboard navigation support
+- Focus management
+- Color contrast compliance
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Routing" icon="route" href="/concepts/routing">
+    Navigation and route configuration
+  </Card>
+  <Card title="Styling" icon="palette" href="/concepts/architecture">
+    CSS organization and theming
+  </Card>
+</CardGroup>

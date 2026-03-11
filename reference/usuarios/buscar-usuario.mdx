@@ -1,0 +1,70 @@
+---
+title: "BuscarUsuarioComponent"
+description: "Component for searching users in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `BuscarUsuarioComponent` provides functionality to search for existing users in the Mascota Feliz application. This component is part of the administration module.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-buscar-usuario`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./buscar-usuario.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./buscar-usuario.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-buscar-usuario',
+  templateUrl: './buscar-usuario.component.html',
+  styleUrls: ['./buscar-usuario.component.css']
+})
+export class BuscarUsuarioComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+
+## Template Structure
+
+The component template currently displays a placeholder message: "buscar-usuario works!"
+
+This indicates the component is in an initial development state and the search functionality is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically initialize search form controls and load initial data.
+
+## Usage
+
+```html
+<app-buscar-usuario></app-buscar-usuario>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/usuarios/buscar-usuario/buscar-usuario.component.ts`

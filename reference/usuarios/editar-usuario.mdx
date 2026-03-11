@@ -1,0 +1,73 @@
+---
+title: "EditarUsuarioComponent"
+description: "Component for editing existing users in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `EditarUsuarioComponent` provides functionality to edit existing user information in the Mascota Feliz application. This component is part of the administration module.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-editar-usuario`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./editar-usuario.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./editar-usuario.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-editar-usuario',
+  templateUrl: './editar-usuario.component.html',
+  styleUrls: ['./editar-usuario.component.css']
+})
+export class EditarUsuarioComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+
+## Template Structure
+
+The component template currently displays a placeholder message: "editar-usuario works!"
+
+This indicates the component is in an initial development state and the edit functionality is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically:
+- Load the user data to be edited (likely from route parameters or a service)
+- Initialize the edit form with the existing user data
+- Set up form validators
+
+## Usage
+
+```html
+<app-editar-usuario></app-editar-usuario>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/usuarios/editar-usuario/editar-usuario.component.ts`

@@ -1,0 +1,72 @@
+---
+title: "CrearProductoComponent"
+description: "Component for creating new products in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `CrearProductoComponent` provides functionality to create new products in the Mascota Feliz application. This component is part of the administration module and handles the product creation workflow.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-crear-producto`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./crear-producto.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./crear-producto.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-crear-producto',
+  templateUrl: './crear-producto.component.html',
+  styleUrls: ['./crear-producto.component.css']
+})
+export class CrearProductoComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+- `FormBuilder, FormGroup, Validators` from `@angular/forms` (imported but not yet implemented)
+
+## Template Structure
+
+The component template is currently empty, indicating that the product creation form is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically:
+- Initialize the product creation form using FormBuilder
+- Set up form validators for product fields
+- Load any necessary initial data (categories, suppliers, etc.)
+
+## Usage
+
+```html
+<app-crear-producto></app-crear-producto>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/productos/crear-producto/crear-producto.component.ts`

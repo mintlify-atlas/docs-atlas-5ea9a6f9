@@ -1,0 +1,297 @@
+---
+title: Installation
+description: Step-by-step guide to install and set up Mascota Feliz Angular application
+---
+
+## Prerequisites
+
+Before installing Mascota Feliz, ensure your development environment meets these requirements:
+
+<CardGroup cols={2}>
+  <Card title="Node.js" icon="node-js">
+    Version 14.x or higher (LTS recommended)
+  </Card>
+  <Card title="Package Manager" icon="box">
+    npm, yarn, or pnpm
+  </Card>
+  <Card title="Angular CLI" icon="terminal">
+    Version 14.1.1 or compatible
+  </Card>
+  <Card title="Git" icon="git">
+    For cloning the repository
+  </Card>
+</CardGroup>
+
+### Verify Node.js Installation
+
+Check your Node.js version:
+
+```bash
+node --version
+# Should output v14.x.x or higher
+```
+
+<Note>
+  If you don't have Node.js installed, download it from [nodejs.org](https://nodejs.org/). We recommend using the LTS (Long Term Support) version.
+</Note>
+
+## Installing Angular CLI
+
+Mascota Feliz requires Angular CLI version 14.1.1. Install it globally:
+
+<CodeGroup>
+```bash npm
+npm install -g @angular/cli@14.1.1
+```
+
+```bash yarn
+yarn global add @angular/cli@14.1.1
+```
+
+```bash pnpm
+pnpm add -g @angular/cli@14.1.1
+```
+</CodeGroup>
+
+Verify the installation:
+
+```bash
+ng version
+```
+
+<Warning>
+  Make sure the Angular CLI version matches or is compatible with the project's Angular version (14.1.x). Version mismatches can cause build and runtime issues.
+</Warning>
+
+## Clone the Repository
+
+Clone the Mascota Feliz repository to your local machine:
+
+```bash
+git clone <repository-url>
+cd frontend-mascota
+```
+
+## Install Project Dependencies
+
+Install all required npm packages specified in `package.json`:
+
+<CodeGroup>
+```bash npm
+npm install
+```
+
+```bash yarn
+yarn install
+```
+
+```bash pnpm
+pnpm install
+```
+</CodeGroup>
+
+This will install all dependencies including:
+
+### Core Dependencies
+
+```json
+{
+  "@angular/animations": "^14.1.0",
+  "@angular/common": "^14.1.0",
+  "@angular/compiler": "^14.1.0",
+  "@angular/core": "^14.1.0",
+  "@angular/forms": "^14.1.0",
+  "@angular/platform-browser": "^14.1.0",
+  "@angular/platform-browser-dynamic": "^14.1.0",
+  "@angular/router": "^14.1.0",
+  "rxjs": "~7.5.0",
+  "tslib": "^2.3.0",
+  "zone.js": "~0.11.4"
+}
+```
+
+### Development Dependencies
+
+```json
+{
+  "@angular-devkit/build-angular": "^14.1.1",
+  "@angular/cli": "~14.1.1",
+  "@angular/compiler-cli": "^14.1.0",
+  "@types/jasmine": "~4.0.0",
+  "jasmine-core": "~4.2.0",
+  "karma": "~6.4.0",
+  "karma-chrome-launcher": "~3.1.0",
+  "karma-coverage": "~2.2.0",
+  "karma-jasmine": "~5.1.0",
+  "karma-jasmine-html-reporter": "~2.0.0",
+  "typescript": "~4.7.2"
+}
+```
+
+<Note>
+  The installation process may take several minutes depending on your internet connection and machine performance. npm will download all packages and their transitive dependencies.
+</Note>
+
+## Project Structure
+
+After installation, your project directory should look like this:
+
+```bash
+frontend-mascota/
+├── node_modules/           # Installed dependencies
+├── src/                    # Source code
+│   ├── app/
+│   │   ├── modulos/       # Feature modules
+│   │   │   ├── administracion/
+│   │   │   ├── seguridad/
+│   │   │   └── pedidos/
+│   │   ├── plantilla/     # Layout components
+│   │   ├── app.module.ts
+│   │   └── app-routing.module.ts
+│   ├── assets/            # Static assets
+│   ├── environments/      # Environment configs
+│   ├── index.html
+│   ├── main.ts
+│   ├── polyfills.ts
+│   └── styles.css
+├── angular.json           # Angular CLI configuration
+├── package.json           # Project dependencies
+├── tsconfig.json         # TypeScript configuration
+└── karma.conf.js         # Test runner configuration
+```
+
+## Configuration Files
+
+### TypeScript Configuration
+
+The project uses TypeScript 4.7.2 with strict mode enabled. Key compiler options:
+
+```json
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "es2020",
+    "strict": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}
+```
+
+### Angular Configuration
+
+The `angular.json` file contains build and serve configurations:
+
+- **Project Name**: FrontendMascota
+- **Output Path**: `dist/frontend-mascota`
+- **Source Root**: `src`
+- **Component Prefix**: `app`
+
+## Environment Setup
+
+Mascota Feliz uses environment-specific configuration files:
+
+- `src/environments/environment.ts` - Development environment
+- `src/environments/environment.prod.ts` - Production environment
+
+These files are automatically swapped during the build process based on the target configuration.
+
+## Troubleshooting Installation Issues
+
+### Node Version Mismatch
+
+If you encounter version-related errors:
+
+```bash
+# Check your Node.js version
+node --version
+
+# Use nvm to switch versions if needed
+nvm install 14
+nvm use 14
+```
+
+### Dependency Conflicts
+
+If you experience dependency resolution errors:
+
+<CodeGroup>
+```bash npm
+# Clear npm cache and reinstall
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
+```
+
+```bash yarn
+# Clear yarn cache and reinstall
+yarn cache clean
+rm -rf node_modules yarn.lock
+yarn install
+```
+</CodeGroup>
+
+### Permission Issues
+
+On Unix-based systems, avoid using `sudo` with npm:
+
+```bash
+# Fix npm permissions
+mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+export PATH=~/.npm-global/bin:$PATH
+```
+
+### Angular CLI Not Found
+
+If the `ng` command is not recognized:
+
+```bash
+# Add npm global bin to PATH
+export PATH=$PATH:$(npm config get prefix)/bin
+
+# Or reinstall Angular CLI globally
+npm install -g @angular/cli@14.1.1
+```
+
+<Warning>
+  If you're behind a corporate firewall or proxy, you may need to configure npm proxy settings:
+  ```bash
+  npm config set proxy http://proxy.company.com:8080
+  npm config set https-proxy http://proxy.company.com:8080
+  ```
+</Warning>
+
+## Verify Installation
+
+Confirm your installation is successful:
+
+```bash
+# Check if all dependencies are installed
+npm list --depth=0
+
+# Verify Angular CLI can access the project
+ng version
+```
+
+You should see output showing all installed packages and the Angular CLI configuration.
+
+## Next Steps
+
+<Steps>
+  <Step title="Start Development Server">
+    Proceed to the [quickstart guide](/quickstart) to run the application
+  </Step>
+  <Step title="Explore the Codebase">
+    Familiarize yourself with the application structure and modules
+  </Step>
+  <Step title="Run Tests">
+    Execute the test suite to ensure everything is working correctly
+  </Step>
+</Steps>
+
+<Note>
+  The installation is now complete. Your development environment is ready for running and developing the Mascota Feliz application.
+</Note>

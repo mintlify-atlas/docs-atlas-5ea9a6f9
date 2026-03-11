@@ -1,0 +1,77 @@
+---
+title: AsignarPedidoComponent
+description: Component for assigning orders in the Mascota Feliz application
+---
+
+# AsignarPedidoComponent
+
+The `AsignarPedidoComponent` is responsible for handling order assignment functionality within the orders module.
+
+## Component Metadata
+
+- **Selector**: `app-asignar-pedido`
+- **Template**: `./asignar-pedido.component.html`
+- **Styles**: `./asignar-pedido.component.css`
+
+## Component Class
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-asignar-pedido',
+  templateUrl: './asignar-pedido.component.html',
+  styleUrls: ['./asignar-pedido.component.css']
+})
+export class AsignarPedidoComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Lifecycle Hooks
+
+### ngOnInit
+
+The component implements the `OnInit` lifecycle hook, which is called after Angular has initialized all data-bound properties.
+
+```typescript
+ngOnInit(): void {
+}
+```
+
+## Imports and Dependencies
+
+### Angular Core
+- `Component` - Decorator that marks a class as an Angular component
+- `OnInit` - Lifecycle hook interface
+
+## Template
+
+The component uses an external template file:
+
+```html
+<p>asignar-pedido works!</p>
+```
+
+## Styles
+
+The component uses an external CSS file for styling. Currently, no custom styles are defined.
+
+## Usage
+
+To use this component in a template:
+
+```html
+<app-asignar-pedido></app-asignar-pedido>
+```
+
+## Source Location
+
+- **Component**: `src/app/modulos/pedidos/asignar-pedido/asignar-pedido.component.ts`
+- **Template**: `src/app/modulos/pedidos/asignar-pedido/asignar-pedido.component.html`
+- **Styles**: `src/app/modulos/pedidos/asignar-pedido/asignar-pedido.component.css`

@@ -1,0 +1,73 @@
+---
+title: "EliminarUsuarioComponent"
+description: "Component for deleting users in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `EliminarUsuarioComponent` provides functionality to delete existing users from the Mascota Feliz application. This component is part of the administration module.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-eliminar-usuario`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./eliminar-usuario.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./eliminar-usuario.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-eliminar-usuario',
+  templateUrl: './eliminar-usuario.component.html',
+  styleUrls: ['./eliminar-usuario.component.css']
+})
+export class EliminarUsuarioComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+
+## Template Structure
+
+The component template currently displays a placeholder message: "eliminar-usuario works!"
+
+This indicates the component is in an initial development state and the delete functionality is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically:
+- Load user information to display before deletion
+- Set up confirmation dialog logic
+- Initialize any necessary services for deletion operations
+
+## Usage
+
+```html
+<app-eliminar-usuario></app-eliminar-usuario>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/usuarios/eliminar-usuario/eliminar-usuario.component.ts`

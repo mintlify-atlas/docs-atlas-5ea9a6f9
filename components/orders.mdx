@@ -1,0 +1,180 @@
+---
+title: 'Orders Components'
+description: 'Order processing and assignment management components'
+icon: 'cart-shopping'
+---
+
+## Overview
+
+The orders module (pedidos) contains components for managing customer orders, including order assignment, processing, and tracking within the Mascota Feliz pet shop application.
+
+## Orders Components
+
+<CardGroup cols={1}>
+  <Card title="Assign Order" icon="clipboard-check">
+    Assign orders to delivery personnel or processing staff
+  </Card>
+</CardGroup>
+
+## AsignarPedidoComponent
+
+The primary component for order assignment and management.
+
+**Selector:** `app-asignar-pedido`
+
+**Location:** `src/app/modulos/pedidos/asignar-pedido/`
+
+**Purpose:**
+- Assign orders to delivery personnel
+- View pending orders
+- Track order status
+- Manage order workflow
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-asignar-pedido',
+  templateUrl: './asignar-pedido.component.html',
+  styleUrls: ['./asignar-pedido.component.css']
+})
+export class AsignarPedidoComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+## Component Features
+
+<AccordionGroup>
+  <Accordion title="Order Assignment">
+    The component allows administrators to assign orders to available delivery personnel based on:
+    - Order priority
+    - Delivery location
+    - Personnel availability
+    - Current workload distribution
+  </Accordion>
+
+  <Accordion title="Order Viewing">
+    Display comprehensive order information including:
+    - Customer details
+    - Product list
+    - Delivery address
+    - Order total
+    - Special instructions
+    - Order timestamp
+  </Accordion>
+
+  <Accordion title="Status Management">
+    Track and update order status through various stages:
+    - Pending
+    - Assigned
+    - In Transit
+    - Delivered
+    - Cancelled
+  </Accordion>
+
+  <Accordion title="Workflow Control">
+    Manage the complete order lifecycle:
+    - Order receipt and validation
+    - Personnel assignment
+    - Progress tracking
+    - Completion confirmation
+    - Issue resolution
+  </Accordion>
+</AccordionGroup>
+
+## Order Assignment Workflow
+
+The typical workflow for order assignment follows these steps:
+
+```mermaid
+graph LR
+    A[New Order] --> B[AsignarPedidoComponent]
+    B --> C{Order Validated?}
+    C -->|Yes| D[Select Personnel]
+    C -->|No| E[Return to Customer]
+    D --> F[Assign Order]
+    F --> G[Notify Personnel]
+    G --> H[Track Delivery]
+    H --> I[Confirm Completion]
+```
+
+## Usage Example
+
+The component can be integrated into the application routing:
+
+```typescript
+const routes: Routes = [
+  {
+    path: 'pedidos/asignar',
+    component: AsignarPedidoComponent,
+    canActivate: [AuthGuard]
+  }
+];
+```
+
+## Data Management
+
+The component typically interacts with:
+
+- **Order Service:** For fetching and updating order data
+- **User Service:** For retrieving delivery personnel information
+- **Notification Service:** For sending assignment notifications
+
+## Key Responsibilities
+
+<CardGroup cols={2}>
+  <Card title="Order Processing" icon="list-check">
+    Handle incoming orders and prepare them for assignment
+  </Card>
+  <Card title="Personnel Selection" icon="users">
+    Choose appropriate delivery personnel based on criteria
+  </Card>
+  <Card title="Status Updates" icon="rotate">
+    Track and update order status in real-time
+  </Card>
+  <Card title="Communication" icon="message">
+    Send notifications to customers and delivery personnel
+  </Card>
+</CardGroup>
+
+## Component Integration
+
+The orders component integrates with other parts of the application:
+
+- **Administration Module:** For user and product data
+- **Security Module:** For authentication and authorization
+- **Layout Components:** For navigation and display
+
+## Future Enhancements
+
+Potential expansions to the orders module:
+
+<Steps>
+  <Step title="Order History">
+    Component for viewing historical orders and generating reports
+  </Step>
+  <Step title="Order Tracking">
+    Real-time order tracking for customers
+  </Step>
+  <Step title="Order Analytics">
+    Dashboard component for order statistics and insights
+  </Step>
+  <Step title="Batch Assignment">
+    Capability to assign multiple orders simultaneously
+  </Step>
+</Steps>
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Administration Components" icon="user-gear" href="/components/administration">
+    User and product management integration
+  </Card>
+  <Card title="Services" icon="server" href="/concepts/architecture">
+    Order service and API integration
+  </Card>
+</CardGroup>

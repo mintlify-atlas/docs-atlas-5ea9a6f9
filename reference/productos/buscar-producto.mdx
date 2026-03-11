@@ -1,0 +1,73 @@
+---
+title: "BuscarProductoComponent"
+description: "Component for searching products in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `BuscarProductoComponent` provides functionality to search for existing products in the Mascota Feliz application. This component is part of the administration module.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-buscar-producto`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./buscar-producto.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./buscar-producto.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-buscar-producto',
+  templateUrl: './buscar-producto.component.html',
+  styleUrls: ['./buscar-producto.component.css']
+})
+export class BuscarProductoComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+
+## Template Structure
+
+The component template currently displays a placeholder message: "buscar-producto works!"
+
+This indicates the component is in an initial development state and the product search functionality is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically:
+- Initialize search form controls
+- Load product categories or filters
+- Set up data table or list view configurations
+
+## Usage
+
+```html
+<app-buscar-producto></app-buscar-producto>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/productos/buscar-producto/buscar-producto.component.ts`

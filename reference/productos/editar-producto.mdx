@@ -1,0 +1,74 @@
+---
+title: "EditarProductoComponent"
+description: "Component for editing existing products in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `EditarProductoComponent` provides functionality to edit existing product information in the Mascota Feliz application. This component is part of the administration module.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-editar-producto`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./editar-producto.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./editar-producto.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-editar-producto',
+  templateUrl: './editar-producto.component.html',
+  styleUrls: ['./editar-producto.component.css']
+})
+export class EditarProductoComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+
+## Template Structure
+
+The component template currently displays a placeholder message: "editar-producto works!"
+
+This indicates the component is in an initial development state and the product edit functionality is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically:
+- Load the product data to be edited (from route parameters or state)
+- Initialize the edit form with existing product data
+- Set up form validators for product fields
+- Load related data (categories, suppliers, etc.)
+
+## Usage
+
+```html
+<app-editar-producto></app-editar-producto>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/productos/editar-producto/editar-producto.component.ts`

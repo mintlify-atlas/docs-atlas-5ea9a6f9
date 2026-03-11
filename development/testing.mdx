@@ -1,0 +1,371 @@
+---
+title: Testing
+description: Running tests and generating coverage reports for Mascota Feliz
+---
+
+## Running Tests
+
+Mascota Feliz uses **Karma** as the test runner and **Jasmine** as the testing framework.
+
+### Basic Test Execution
+
+Run all tests:
+
+```bash
+npm test
+```
+
+Or using Angular CLI directly:
+
+```bash
+ng test
+```
+
+This command:
+- Launches the Karma test runner
+- Opens Chrome browser
+- Runs all test specs
+- Watches for file changes and re-runs tests automatically
+
+### Single Run Mode
+
+For CI/CD pipelines or one-time test execution:
+
+```bash
+ng test --watch=false --browsers=ChromeHeadless
+```
+
+This runs tests once and exits, using headless Chrome.
+
+## Test Configuration
+
+### Karma Configuration
+
+The test runner is configured in `karma.conf.js` with the following settings:
+
+| Setting | Value | Description |
+|---------|-------|-------------|
+| **Port** | 9876 | Karma server port |
+| **Browsers** | Chrome | Default browser for tests |
+| **Auto Watch** | `true` | Automatically watch files |
+| **Single Run** | `false` | Keep running after tests complete |
+| **Restart on File Change** | `true` | Restart tests when files change |
+
+### Test Frameworks
+
+Configured plugins:
+- `karma-jasmine` - Jasmine testing framework
+- `karma-chrome-launcher` - Chrome browser launcher
+- `karma-jasmine-html-reporter` - HTML test reporter
+- `karma-coverage` - Code coverage reporter
+- `@angular-devkit/build-angular/plugins/karma` - Angular integration
+
+### Reporters
+
+Active reporters:
+- **progress** - Console progress output
+- **kjhtml** - Jasmine HTML reporter for browser visualization
+
+## Code Coverage
+
+### Generating Coverage Reports
+
+Run tests with coverage:
+
+```bash
+ng test --code-coverage --watch=false
+```
+
+Or add it to your `package.json` scripts:
+
+```json
+{
+  "scripts": {
+    "test:coverage": "ng test --code-coverage --watch=false"
+  }
+}
+```
+
+### Coverage Output
+
+Coverage reports are generated in:
+
+```
+coverage/frontend-mascota/
+```
+
+### Coverage Report Types
+
+The following report formats are generated:
+
+<CardGroup cols={2}>
+  <Card title="HTML Report" icon="browser">
+    Interactive HTML report with line-by-line coverage visualization.
+    
+    Open `coverage/frontend-mascota/index.html` in your browser.
+  </Card>
+  
+  <Card title="Text Summary" icon="list">
+    Console output with overall coverage percentages.
+    
+    Displays coverage for statements, branches, functions, and lines.
+  </Card>
+</CardGroup>
+
+### Coverage Thresholds
+
+To enforce minimum coverage thresholds, modify `karma.conf.js`:
+
+```javascript
+coverageReporter: {
+  dir: require('path').join(__dirname, './coverage/frontend-mascota'),
+  subdir: '.',
+  reporters: [
+    { type: 'html' },
+    { type: 'text-summary' }
+  ],
+  check: {
+    global: {
+      statements: 80,
+      branches: 80,
+      functions: 80,
+      lines: 80
+    }
+  }
+}
+```
+
+## Writing Tests
+
+### Test File Location
+
+Test files should be placed next to the code they test:
+
+```
+src/app/
+├── app.component.ts
+├── app.component.spec.ts  ← Test file
+├── services/
+│   ├── pet.service.ts
+│   └── pet.service.spec.ts  ← Test file
+```
+
+### Test Configuration
+
+Test execution is configured in `angular.json`:
+
+```json
+"test": {
+  "builder": "@angular-devkit/build-angular:karma",
+  "options": {
+    "main": "src/test.ts",
+    "polyfills": "src/polyfills.ts",
+    "tsConfig": "tsconfig.spec.json",
+    "karmaConfig": "karma.conf.js",
+    "assets": [
+      "src/favicon.ico",
+      "src/assets"
+    ],
+    "styles": [
+      "src/styles.css"
+    ],
+    "scripts": []
+  }
+}
+```
+
+### Basic Test Structure
+
+Example component test:
+
+```typescript
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AppComponent } from './app.component';
+
+describe('AppComponent', () => {
+  let component: AppComponent;
+  let fixture: ComponentFixture<AppComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ AppComponent ]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AppComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+```
+
+## Running Specific Tests
+
+### Run Tests for a Specific File
+
+Use the `--include` option:
+
+```bash
+ng test --include='**/app.component.spec.ts'
+```
+
+### Run Tests Matching a Pattern
+
+Use Jasmine's focused tests:
+
+```typescript
+fit('should run only this test', () => {
+  // This test will run exclusively
+});
+
+fdescribe('focused test suite', () => {
+  // Only tests in this suite will run
+});
+```
+
+<Warning>
+**Warning**: Remove `fit` and `fdescribe` before committing code. They should only be used during development.
+</Warning>
+
+## Browser Options
+
+### Headless Chrome
+
+For CI/CD or background testing:
+
+```bash
+ng test --browsers=ChromeHeadless
+```
+
+### Custom Browser Configuration
+
+Modify `karma.conf.js` to add more browsers:
+
+```javascript
+browsers: ['Chrome', 'Firefox', 'ChromeHeadless'],
+```
+
+Install the corresponding launcher:
+
+```bash
+npm install --save-dev karma-firefox-launcher
+```
+
+## Debugging Tests
+
+### Debug in Browser
+
+<Steps>
+  <Step title="Start Karma">
+    Run tests normally:
+    
+    ```bash
+    npm test
+    ```
+  </Step>
+
+  <Step title="Open Debug Window">
+    Click the "DEBUG" button in the Karma browser window.
+  </Step>
+
+  <Step title="Open DevTools">
+    Press F12 to open browser DevTools.
+  </Step>
+
+  <Step title="Set Breakpoints">
+    Navigate to your test files in the Sources tab and set breakpoints.
+  </Step>
+
+  <Step title="Refresh">
+    Refresh the page to re-run tests with breakpoints active.
+  </Step>
+</Steps>
+
+### Debug in VS Code
+
+Add this configuration to `.vscode/launch.json`:
+
+```json
+{
+  "type": "chrome",
+  "request": "attach",
+  "name": "Karma Tests",
+  "address": "localhost",
+  "port": 9876,
+  "pathMapping": {
+    "/": "${workspaceRoot}/",
+    "/base/": "${workspaceRoot}/"
+  }
+}
+```
+
+Start Karma, then attach the debugger from VS Code.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Chrome not found error">
+    Install Chrome or use ChromeHeadless:
+    
+    ```bash
+    ng test --browsers=ChromeHeadless
+    ```
+  </Accordion>
+
+  <Accordion title="Tests timing out">
+    Increase the timeout in your test:
+    
+    ```typescript
+    it('async test', (done) => {
+      // test code
+      done();
+    }, 10000); // 10 second timeout
+    ```
+  </Accordion>
+
+  <Accordion title="Module import errors">
+    Ensure all required modules are imported in `TestBed.configureTestingModule()`:
+    
+    ```typescript
+    await TestBed.configureTestingModule({
+      declarations: [ MyComponent ],
+      imports: [ FormsModule, HttpClientTestingModule ],
+      providers: [ MyService ]
+    }).compileComponents();
+    ```
+  </Accordion>
+
+  <Accordion title="Coverage not generating">
+    Ensure you're using the `--code-coverage` flag and check file permissions in the coverage directory.
+  </Accordion>
+</AccordionGroup>
+
+## CI/CD Integration
+
+For continuous integration pipelines:
+
+```bash
+# Run tests once with coverage in headless mode
+ng test --watch=false --code-coverage --browsers=ChromeHeadless
+```
+
+Example GitHub Actions workflow:
+
+```yaml
+- name: Run tests
+  run: npm test -- --watch=false --code-coverage --browsers=ChromeHeadless
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Development Setup" icon="gear" href="/development/setup">
+    Set up your development environment
+  </Card>
+  <Card title="Building" icon="hammer" href="/development/building">
+    Learn about build configurations
+  </Card>
+</CardGroup>

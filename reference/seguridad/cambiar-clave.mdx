@@ -1,0 +1,117 @@
+---
+title: 'CambiarClaveComponent'
+description: 'Component for changing user passwords'
+icon: 'key'
+---
+
+## Overview
+
+The `CambiarClaveComponent` provides the user interface for authenticated users to change their passwords. This component is essential for maintaining account security by allowing users to update their credentials periodically.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" default="app-cambiar-clave">
+  Component selector used in templates
+</ParamField>
+
+<ParamField path="templateUrl" type="string" default="./cambiar-clave.component.html">
+  Path to the component's HTML template
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" default="['./cambiar-clave.component.css']">
+  Array of stylesheet paths for component styling
+</ParamField>
+
+## Component Class
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-cambiar-clave',
+  templateUrl: './cambiar-clave.component.html',
+  styleUrls: ['./cambiar-clave.component.css']
+})
+export class CambiarClaveComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Initializes the component after Angular first displays the data-bound properties and sets the component's input properties.
+
+```typescript
+ngOnInit(): void {
+}
+```
+
+<Note>
+  This component is currently in its initial scaffolded state. In a complete implementation, this hook would typically initialize reactive forms with validators for current password, new password, and password confirmation fields.
+</Note>
+
+## Template
+
+```html
+<p>cambiar-clave works!</p>
+```
+
+<Warning>
+  The template is currently showing the default generated content. A production implementation should include:
+  - Current password field with secure input
+  - New password field with strength indicator
+  - Confirm new password field
+  - Password validation rules display
+  - Form validation and error messages
+  - Submit and cancel buttons
+  - Success/error feedback messages
+</Warning>
+
+## Usage
+
+```html
+<app-cambiar-clave></app-cambiar-clave>
+```
+
+## Security Considerations
+
+<Warning>
+  When implementing password change functionality, ensure:
+  - User is authenticated before allowing password changes
+  - Current password must be verified before allowing change
+  - Enforce strong password policies (length, complexity)
+  - Validate password confirmation matches new password
+  - Hash passwords before transmission using secure methods
+  - Invalidate all existing sessions after password change
+  - Send email notification to user about password change
+  - Log password change events for audit purposes
+</Warning>
+
+<Note>
+  Best practices for password requirements:
+  - Minimum 8-12 characters
+  - Mix of uppercase, lowercase, numbers, and special characters
+  - Prevent use of common passwords
+  - Disallow recently used passwords
+</Note>
+
+## Related Components
+
+- [IdentificacionComponent](/reference/seguridad/identificacion) - User login functionality
+- [RecuperarClaveComponent](/reference/seguridad/recuperar-clave) - Password recovery functionality
+
+## File Location
+
+```
+src/app/modulos/seguridad/cambiar-clave/
+├── cambiar-clave.component.ts
+├── cambiar-clave.component.html
+└── cambiar-clave.component.css
+```

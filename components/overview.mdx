@@ -1,0 +1,76 @@
+---
+title: 'Components Overview'
+description: 'Complete guide to all Angular components in the Mascota Feliz application'
+icon: 'cube'
+---
+
+## Component Architecture
+
+The Mascota Feliz application is organized into modular components following Angular best practices. Components are grouped by functionality into distinct modules.
+
+## Component Modules
+
+<CardGroup cols={2}>
+  <Card title="Administration Components" icon="user-gear" href="/components/administration">
+    User and product management components with full CRUD operations
+  </Card>
+  <Card title="Security Components" icon="shield-halved" href="/components/security">
+    Authentication, password management, and access control components
+  </Card>
+  <Card title="Orders Components" icon="cart-shopping" href="/components/orders">
+    Order processing and assignment management components
+  </Card>
+  <Card title="Layout Components" icon="table-columns" href="/components/layout">
+    Navigation, footer, and home page structural components
+  </Card>
+</CardGroup>
+
+## Component Structure
+
+All components in the application follow the standard Angular component structure:
+
+```typescript
+@Component({
+  selector: 'app-component-name',
+  templateUrl: './component-name.component.html',
+  styleUrls: ['./component-name.component.css']
+})
+export class ComponentNameComponent implements OnInit {
+  constructor() { }
+  
+  ngOnInit(): void {
+  }
+}
+```
+
+## Directory Organization
+
+```
+src/app/
+├── modulos/
+│   ├── administracion/     # Administration module components
+│   │   ├── usuarios/       # User management components
+│   │   └── productos/      # Product management components
+│   ├── seguridad/          # Security module components
+│   └── pedidos/            # Orders module components
+├── plantilla/              # Layout template components
+│   ├── navbar/
+│   ├── footer/
+│   └── inicio/
+└── app.component.ts        # Root application component
+```
+
+## Component Lifecycle
+
+All components implement the `OnInit` interface and use the `ngOnInit()` lifecycle hook for initialization logic. This ensures proper component initialization when they are instantiated.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Administration" icon="user-gear" href="/components/administration">
+    Explore user and product management components
+  </Card>
+  <Card title="Security" icon="shield-halved" href="/components/security">
+    Learn about authentication and password components
+  </Card>
+</CardGroup>

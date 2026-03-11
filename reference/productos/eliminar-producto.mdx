@@ -1,0 +1,74 @@
+---
+title: "EliminarProductoComponent"
+description: "Component for deleting products in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `EliminarProductoComponent` provides functionality to delete existing products from the Mascota Feliz application. This component is part of the administration module.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-eliminar-producto`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./eliminar-producto.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./eliminar-producto.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-eliminar-producto',
+  templateUrl: './eliminar-producto.component.html',
+  styleUrls: ['./eliminar-producto.component.css']
+})
+export class EliminarProductoComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+
+## Template Structure
+
+The component template currently displays a placeholder message: "eliminar-producto works!"
+
+This indicates the component is in an initial development state and the delete functionality is yet to be implemented.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but would typically:
+- Load product information to display before deletion
+- Set up confirmation dialog logic
+- Initialize services for deletion operations
+- Handle cascading deletions if needed
+
+## Usage
+
+```html
+<app-eliminar-producto></app-eliminar-producto>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/productos/eliminar-producto/eliminar-producto.component.ts`

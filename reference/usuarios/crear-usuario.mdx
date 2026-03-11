@@ -1,0 +1,78 @@
+---
+title: "CrearUsuarioComponent"
+description: "Component for user registration in the Mascota Feliz administration module"
+---
+
+## Overview
+
+The `CrearUsuarioComponent` provides a user registration form for the Mascota Feliz application. This component is part of the administration module and handles the creation of new user accounts.
+
+## Component Metadata
+
+<ParamField path="selector" type="string" required>
+  `app-crear-usuario`
+</ParamField>
+
+<ParamField path="templateUrl" type="string" required>
+  `./crear-usuario.component.html`
+</ParamField>
+
+<ParamField path="styleUrls" type="string[]" required>
+  `['./crear-usuario.component.css']`
+</ParamField>
+
+## Component Code
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-crear-usuario',
+  templateUrl: './crear-usuario.component.html',
+  styleUrls: ['./crear-usuario.component.css']
+})
+export class CrearUsuarioComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Imports
+
+The component imports the following Angular modules:
+
+- `Component, OnInit` from `@angular/core`
+- `FormBuilder, FormGroup, Validators` from `@angular/forms` (imported but not yet implemented)
+
+## Template Structure
+
+The component template includes a registration form with the following fields:
+
+- **Cédula** - ID number input field
+- **Nombre** - First name input field
+- **Apellido** - Last name input field
+- **Teléfono** - Phone number input field
+- **Correo** - Email input field
+
+The form uses Bootstrap styling with responsive grid layout and WOW.js animation classes for visual effects.
+
+## Lifecycle Hooks
+
+### ngOnInit()
+
+Executed when the component is initialized. Currently empty, but typically would initialize the form group and set up validators.
+
+## Usage
+
+```html
+<app-crear-usuario></app-crear-usuario>
+```
+
+## Source Location
+
+`src/app/modulos/administracion/usuarios/crear-usuario/crear-usuario.component.ts`

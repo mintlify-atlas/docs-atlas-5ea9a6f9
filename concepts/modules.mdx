@@ -1,0 +1,240 @@
+---
+title: "Module Organization"
+description: "Understanding the three feature modules in Mascota Feliz"
+---
+
+## Overview
+
+Mascota Feliz organizes its functionality into three main feature modules, each handling a specific domain of the pet business management system. This modular approach promotes code organization, reusability, and maintainability.
+
+## The Three Feature Modules
+
+<CardGroup cols={3}>
+  <Card title="Administración" icon="gears" href="#administration-module">
+    User and product management
+  </Card>
+  <Card title="Seguridad" icon="shield" href="#security-module">
+    Authentication and passwords
+  </Card>
+  <Card title="Pedidos" icon="shopping-cart" href="#orders-module">
+    Order assignment and tracking
+  </Card>
+</CardGroup>
+
+## Administration Module
+
+The **Administración** module handles all administrative tasks for users and products.
+
+### Module Structure
+
+```typescript administracion.module.ts
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AdministracionRoutingModule } from './administracion-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+// Product components
+import { EliminarProductoComponent } from './productos/eliminar-producto/eliminar-producto.component';
+import { CrearProductoComponent } from './productos/crear-producto/crear-producto.component';
+import { EditarProductoComponent } from './productos/editar-producto/editar-producto.component';
+import { BuscarProductoComponent } from './productos/buscar-producto/buscar-producto.component';
+
+// User components
+import { EliminarUsuarioComponent } from './usuarios/eliminar-usuario/eliminar-usuario.component';
+import { EditarUsuarioComponent } from './usuarios/editar-usuario/editar-usuario.component';
+import { BuscarUsuarioComponent } from './usuarios/buscar-usuario/buscar-usuario.component';
+import { CrearUsuarioComponent } from './usuarios/crear-usuario/crear-usuario.component';
+
+@NgModule({
+  declarations: [
+    EliminarProductoComponent,
+    CrearProductoComponent,
+    EditarProductoComponent,
+    BuscarProductoComponent,
+    EliminarUsuarioComponent,
+    EditarUsuarioComponent,
+    BuscarUsuarioComponent,
+    CrearUsuarioComponent
+  ],
+  imports: [
+    CommonModule,
+    AdministracionRoutingModule,
+    FormsModule,
+    ReactiveFormsModule
+  ]
+})
+export class AdministracionModule { }
+```
+
+### Components
+
+<Tabs>
+  <Tab title="User Management">
+    **User Components** (4 components)
+    
+    - `BuscarUsuarioComponent` - Search and list users
+    - `CrearUsuarioComponent` - Create new users with form validation
+    - `EditarUsuarioComponent` - Edit existing user details
+    - `EliminarUsuarioComponent` - Delete users from the system
+    
+    Location: `src/app/modulos/administracion/usuarios/`
+  </Tab>
+  <Tab title="Product Management">
+    **Product Components** (4 components)
+    
+    - `BuscarProductoComponent` - Search and list products
+    - `CrearProductoComponent` - Create new products in the catalog
+    - `EditarProductoComponent` - Edit product information
+    - `EliminarProductoComponent` - Remove products from catalog
+    
+    Location: `src/app/modulos/administracion/productos/`
+  </Tab>
+</Tabs>
+
+### Key Features
+
+- **Reactive Forms**: Uses `ReactiveFormsModule` for type-safe form handling
+- **Template-driven Forms**: Also supports `FormsModule` for simpler forms
+- **CRUD Operations**: Complete Create, Read, Update, Delete functionality
+- **Validation**: Built-in form validation for data integrity
+
+## Security Module
+
+The **Seguridad** module handles all authentication and password management functionality.
+
+### Module Structure
+
+```typescript seguridad.module.ts
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SeguridadRoutingModule } from './seguridad-routing.module';
+import { IdentificacionComponent } from './identificacion/identificacion.component';
+import { RecuperarClaveComponent } from './recuperar-clave/recuperar-clave.component';
+import { CambiarClaveComponent } from './cambiar-clave/cambiar-clave.component';
+
+@NgModule({
+  declarations: [
+    IdentificacionComponent,
+    RecuperarClaveComponent,
+    CambiarClaveComponent
+  ],
+  imports: [
+    CommonModule,
+    SeguridadRoutingModule
+  ]
+})
+export class SeguridadModule { }
+```
+
+### Components
+
+<CardGroup cols={3}>
+  <Card title="Login" icon="right-to-bracket">
+    `IdentificacionComponent` - User authentication
+  </Card>
+  <Card title="Change Password" icon="key">
+    `CambiarClaveComponent` - Password modification
+  </Card>
+  <Card title="Recover Password" icon="unlock">
+    `RecuperarClaveComponent` - Password reset flow
+  </Card>
+</CardGroup>
+
+### Security Features
+
+<Warning>
+The security module is critical for protecting user data. All password operations should use secure practices including hashing and encryption.
+</Warning>
+
+- **Authentication**: Login and session management
+- **Password Management**: Change and recovery workflows
+- **Route Guards**: Can be extended with authentication guards
+
+Location: `src/app/modulos/seguridad/`
+
+## Orders Module
+
+The **Pedidos** module manages order assignment and tracking.
+
+### Module Structure
+
+```typescript pedidos.module.ts
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PedidosRoutingModule } from './pedidos-routing.module';
+import { AsignarPedidoComponent } from './asignar-pedido/asignar-pedido.component';
+
+@NgModule({
+  declarations: [
+    AsignarPedidoComponent
+  ],
+  imports: [
+    CommonModule,
+    PedidosRoutingModule
+  ]
+})
+export class PedidosModule { }
+```
+
+### Components
+
+<Card title="Order Assignment" icon="clipboard-list">
+  **AsignarPedidoComponent** - Assign orders to staff or delivery personnel
+  
+  Location: `src/app/modulos/pedidos/asignar-pedido/`
+</Card>
+
+### Features
+
+- Order assignment workflow
+- Order tracking and status updates
+- Integration with user and product data
+
+## Module Dependencies
+
+All feature modules share these common dependencies:
+
+```typescript
+import { CommonModule } from '@angular/common';  // Angular common directives
+import { [Feature]RoutingModule } from './[feature]-routing.module';  // Module-specific routing
+```
+
+<Info>
+`CommonModule` provides common Angular directives like `*ngIf`, `*ngFor`, and `*ngSwitch`. It should be imported in every feature module except the root `AppModule`.
+</Info>
+
+## Lazy Loading
+
+Feature modules are designed to support lazy loading, which improves initial application load time by loading modules on-demand:
+
+```typescript
+// Example lazy loading configuration
+const routes: Routes = [
+  {
+    path: 'admin',
+    loadChildren: () => import('./modulos/administracion/administracion.module')
+      .then(m => m.AdministracionModule)
+  },
+  {
+    path: 'security',
+    loadChildren: () => import('./modulos/seguridad/seguridad.module')
+      .then(m => m.SeguridadModule)
+  },
+  {
+    path: 'orders',
+    loadChildren: () => import('./modulos/pedidos/pedidos.module')
+      .then(m => m.PedidosModule)
+  }
+];
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Routing Configuration" icon="route" href="/concepts/routing">
+    Learn how routes connect to modules
+  </Card>
+  <Card title="Component Details" icon="cube" href="/components/overview">
+    Explore individual components
+  </Card>
+</CardGroup>

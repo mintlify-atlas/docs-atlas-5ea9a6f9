@@ -1,0 +1,140 @@
+---
+title: InicioComponent
+description: Home/landing page component for the Mascota Feliz application
+---
+
+# InicioComponent
+
+The `InicioComponent` serves as the home and landing page for the Mascota Feliz application, featuring a hero section with background image and service highlights.
+
+## Component Metadata
+
+**Selector:** `app-inicio`
+
+**Location:** `src/app/plantilla/inicio/inicio.component.ts`
+
+## Component Class
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-inicio',
+  templateUrl: './inicio.component.html',
+  styleUrls: ['./inicio.component.css']
+})
+export class InicioComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+```
+
+## Template Structure
+
+The landing page consists of two main sections:
+
+### 1. Hero Section
+- Large background image with dark overlay
+- Centered content with:
+  - Subheading: "Cuidando lo que más amás." (Caring for what you love most)
+  - Main heading: "Mascota Feliz"
+  - Call-to-action button: "Conócenos" (Learn About Us)
+- Uses WOW.js animation library for zoom-in effect
+
+### 2. Service Cards Section
+Three feature cards displayed in a responsive grid:
+
+1. **Chat Service Card**
+   - Icon: Chat bubbles (secondary color)
+   - Text: "Todo para tu mejor amigo." (Everything for your best friend)
+
+2. **Shield/Security Card**
+   - Icon: Shield with checkmark (primary color)
+   - Text: "Cuidando lo que más amás." (Caring for what you love most)
+
+3. **Basket/Shopping Card**
+   - Icon: Basket (accent color)
+   - Text: "Al servicio de sus patitas." (At the service of their little paws)
+
+## Template Code
+
+```html
+<div class="page-hero bg-image overlay-dark" 
+     style="background-image: url(https://cdn.discordapp.com/attachments/704142250845929492/1022676635377467422/1663895415476.png);">
+  <div class="hero-section">
+    <div class="container text-center wow zoomIn">
+      <span class="subhead">Cuidando lo que más amás.</span>
+      <h1 class="display-4">Mascota Feliz</h1>
+      <a href="#" class="btn btn-primary">Conócenos</a>
+    </div>
+  </div>
+</div>
+
+<div class="bg-light">
+  <div class="page-section py-3 mt-md-n5 custom-index">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-4 py-3 py-md-0">
+          <div class="card-service wow fadeInUp">
+            <div class="circle-shape bg-secondary text-white">
+              <span class="mai-chatbubbles-outline"></span>
+            </div>
+            <p>Todo para tu mejor amigo.</p>
+          </div>
+        </div>
+        <div class="col-md-4 py-3 py-md-0">
+          <div class="card-service wow fadeInUp">
+            <div class="circle-shape bg-primary text-white">
+              <span class="mai-shield-checkmark"></span>
+            </div>
+            <p>Cuidando lo que más amás.</p>
+          </div>
+        </div>
+        <div class="col-md-4 py-3 py-md-0">
+          <div class="card-service wow fadeInUp">
+            <div class="circle-shape bg-accent text-white">
+              <span class="mai-basket"></span>
+            </div>
+            <p>Al servicio de sus patitas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+## Lifecycle Hooks
+
+### `ngOnInit()`
+Called after the component is initialized. Currently contains no implementation.
+
+## Visual Features
+
+### Hero Image
+The component displays a full-width hero image from a Discord CDN URL with a dark overlay for better text contrast.
+
+### Animations
+- **Hero Section**: Uses `wow zoomIn` animation for the main content
+- **Service Cards**: Each card uses `wow fadeInUp` animation for staggered appearance
+
+### Responsive Design
+- Hero section is full-width and centered
+- Service cards are displayed in a 3-column grid on desktop
+- Cards stack vertically on mobile devices
+- Negative margin (`mt-md-n5`) overlaps service cards with hero section on larger screens
+
+## Styles
+
+The component uses an external CSS file: `inicio.component.css` (currently empty).
+
+## Dependencies
+
+- `@angular/core`: Component, OnInit
+- Bootstrap for responsive grid layout
+- WOW.js for scroll-triggered animations
+- Icon library (mai-icons) for service card icons

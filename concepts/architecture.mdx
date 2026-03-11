@@ -1,0 +1,168 @@
+---
+title: "Application Architecture"
+description: "Understanding the modular architecture of the Mascota Feliz Angular application"
+---
+
+## Overview
+
+Mascota Feliz follows a modular Angular architecture that organizes functionality into distinct feature modules. This separation of concerns makes the application maintainable, scalable, and easy to understand.
+
+## Application Structure
+
+The application is built with Angular 14.1 and follows Angular's best practices for project structure:
+
+```
+src/app/
+├── app.module.ts                 # Root module
+├── app-routing.module.ts         # Root routing configuration
+├── app.component.ts              # Root component
+├── modulos/                      # Feature modules
+│   ├── administracion/          # Administration module
+│   │   ├── usuarios/            # User management
+│   │   ├── productos/           # Product management
+│   │   └── administracion.module.ts
+│   ├── seguridad/               # Security module
+│   │   ├── identificacion/      # Login
+│   │   ├── cambiar-clave/       # Password change
+│   │   ├── recuperar-clave/     # Password recovery
+│   │   └── seguridad.module.ts
+│   └── pedidos/                 # Orders module
+│       ├── asignar-pedido/      # Order assignment
+│       └── pedidos.module.ts
+└── plantilla/                    # Layout templates
+    ├── navbar/                   # Navigation bar
+    ├── footer/                   # Page footer
+    └── inicio/                   # Home page
+```
+
+## Core Architecture Principles
+
+### 1. Modular Design
+
+The application uses Angular's module system to organize code by feature:
+
+```typescript app.module.ts
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { NavbarComponent } from './plantilla/navbar/navbar.component';
+import { FooterComponent } from './plantilla/footer/footer.component';
+import { InicioComponent } from './plantilla/inicio/inicio.component';
+import { CrearUsuarioComponent } from './administracion/usuarios/crear-usuario/crear-usuario.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    NavbarComponent,
+    FooterComponent,
+    InicioComponent,
+    CrearUsuarioComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+### 2. Component-Based Architecture
+
+Each feature is broken down into reusable Angular components with:
+- **Component class** - TypeScript logic and data management
+- **Template** - HTML structure and data binding
+- **Styles** - Component-specific CSS styling
+
+### 3. Lazy Loading
+
+Feature modules can be lazy loaded to improve initial load time and performance. The routing configuration supports lazy loading for the three main modules:
+- Administración (Administration)
+- Seguridad (Security)
+- Pedidos (Orders)
+
+## Feature Modules
+
+<CardGroup cols={3}>
+  <Card title="Administration" icon="gears" href="/concepts/modules">
+    User and product management functionality
+  </Card>
+  <Card title="Security" icon="shield" href="/concepts/modules">
+    Authentication and password management
+  </Card>
+  <Card title="Orders" icon="shopping-cart" href="/concepts/modules">
+    Order assignment and tracking
+  </Card>
+</CardGroup>
+
+## Technology Stack
+
+The application is built on these core technologies:
+
+<CardGroup cols={2}>
+  <Card title="Angular 14.1" icon="angular">
+    Modern web framework with TypeScript
+  </Card>
+  <Card title="RxJS 7.5" icon="code">
+    Reactive programming with Observables
+  </Card>
+  <Card title="Angular Router" icon="route">
+    Client-side routing and navigation
+  </Card>
+  <Card title="Angular Forms" icon="file-lines">
+    Reactive forms with validation
+  </Card>
+</CardGroup>
+
+## Design Patterns
+
+### Module Pattern
+Each feature module encapsulates related components, services, and routing configuration.
+
+### Component Pattern
+Components are self-contained units with clear inputs and outputs, promoting reusability.
+
+### Reactive Forms
+The application uses Angular's reactive forms approach with `FormBuilder`, `FormGroup`, and `Validators` for type-safe form handling.
+
+## Project Configuration
+
+The application is configured through `angular.json`:
+
+```json angular.json (excerpt)
+{
+  "projects": {
+    "FrontendMascota": {
+      "projectType": "application",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "options": {
+            "outputPath": "dist/frontend-mascota",
+            "index": "src/index.html",
+            "main": "src/main.ts"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+<Note>
+The component prefix `app` is used for all selectors (e.g., `app-navbar`, `app-crear-usuario`).
+</Note>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Explore Modules" icon="folder-tree" href="/concepts/modules">
+    Learn about the three feature modules
+  </Card>
+  <Card title="Routing Configuration" icon="route" href="/concepts/routing">
+    Understand how navigation works
+  </Card>
+</CardGroup>

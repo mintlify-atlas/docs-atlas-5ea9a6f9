@@ -1,0 +1,253 @@
+---
+title: 'Administration Components'
+description: 'User and product management components with CRUD operations'
+icon: 'user-gear'
+---
+
+## Overview
+
+The administration module contains components for managing users and products. Each entity has a complete set of CRUD (Create, Read, Update, Delete) operations implemented as separate components.
+
+## User Management Components
+
+<CardGroup cols={2}>
+  <Card title="Search Users" icon="magnifying-glass">
+    List and search user records
+  </Card>
+  <Card title="Create User" icon="user-plus">
+    Add new users to the system
+  </Card>
+  <Card title="Edit User" icon="user-pen">
+    Modify existing user information
+  </Card>
+  <Card title="Delete User" icon="user-minus">
+    Remove users from the system
+  </Card>
+</CardGroup>
+
+### BuscarUsuarioComponent
+
+Component for searching and listing users in the system.
+
+**Selector:** `app-buscar-usuario`
+
+**Location:** `src/app/modulos/administracion/usuarios/buscar-usuario/`
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-buscar-usuario',
+  templateUrl: './buscar-usuario.component.html',
+  styleUrls: ['./buscar-usuario.component.css']
+})
+export class BuscarUsuarioComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### CrearUsuarioComponent
+
+Component for creating new user accounts with form validation.
+
+**Selector:** `app-crear-usuario`
+
+**Location:** `src/app/modulos/administracion/usuarios/crear-usuario/`
+
+**Dependencies:** Uses `FormBuilder`, `FormGroup`, and `Validators` from `@angular/forms` for reactive form handling.
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-crear-usuario',
+  templateUrl: './crear-usuario.component.html',
+  styleUrls: ['./crear-usuario.component.css']
+})
+export class CrearUsuarioComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### EditarUsuarioComponent
+
+Component for editing existing user information.
+
+**Selector:** `app-editar-usuario`
+
+**Location:** `src/app/modulos/administracion/usuarios/editar-usuario/`
+
+```typescript
+@Component({
+  selector: 'app-editar-usuario',
+  templateUrl: './editar-usuario.component.html',
+  styleUrls: ['./editar-usuario.component.css']
+})
+export class EditarUsuarioComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### EliminarUsuarioComponent
+
+Component for deleting users from the system.
+
+**Selector:** `app-eliminar-usuario`
+
+**Location:** `src/app/modulos/administracion/usuarios/eliminar-usuario/`
+
+```typescript
+@Component({
+  selector: 'app-eliminar-usuario',
+  templateUrl: './eliminar-usuario.component.html',
+  styleUrls: ['./eliminar-usuario.component.css']
+})
+export class EliminarUsuarioComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+## Product Management Components
+
+<CardGroup cols={2}>
+  <Card title="Search Products" icon="magnifying-glass">
+    List and search product catalog
+  </Card>
+  <Card title="Create Product" icon="plus">
+    Add new products to inventory
+  </Card>
+  <Card title="Edit Product" icon="pen">
+    Update product information
+  </Card>
+  <Card title="Delete Product" icon="trash">
+    Remove products from catalog
+  </Card>
+</CardGroup>
+
+### BuscarProductoComponent
+
+Component for searching and displaying products.
+
+**Selector:** `app-buscar-producto`
+
+**Location:** `src/app/modulos/administracion/productos/buscar-producto/`
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-buscar-producto',
+  templateUrl: './buscar-producto.component.html',
+  styleUrls: ['./buscar-producto.component.css']
+})
+export class BuscarProductoComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### CrearProductoComponent
+
+Component for adding new products with form validation.
+
+**Selector:** `app-crear-producto`
+
+**Location:** `src/app/modulos/administracion/productos/crear-producto/`
+
+**Dependencies:** Uses `FormBuilder`, `FormGroup`, and `Validators` for reactive forms.
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-crear-producto',
+  templateUrl: './crear-producto.component.html',
+  styleUrls: ['./crear-producto.component.css']
+})
+export class CrearProductoComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### EditarProductoComponent
+
+Component for updating product details.
+
+**Selector:** `app-editar-producto`
+
+**Location:** `src/app/modulos/administracion/productos/editar-producto/`
+
+```typescript
+@Component({
+  selector: 'app-editar-producto',
+  templateUrl: './editar-producto.component.html',
+  styleUrls: ['./editar-producto.component.css']
+})
+export class EditarProductoComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### EliminarProductoComponent
+
+Component for removing products from the system.
+
+**Selector:** `app-eliminar-producto`
+
+**Location:** `src/app/modulos/administracion/productos/eliminar-producto/`
+
+```typescript
+@Component({
+  selector: 'app-eliminar-producto',
+  templateUrl: './eliminar-producto.component.html',
+  styleUrls: ['./eliminar-producto.component.css']
+})
+export class EliminarProductoComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+## Common Patterns
+
+All administration components follow these patterns:
+
+- **OnInit Lifecycle:** Components implement `OnInit` for initialization logic
+- **Reactive Forms:** Create and edit components use Angular Reactive Forms
+- **Separation of Concerns:** Each CRUD operation is a separate component
+- **Consistent Naming:** Components follow the pattern `{Action}{Entity}Component`
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Security Components" icon="shield-halved" href="/components/security">
+    Authentication and access control
+  </Card>
+  <Card title="Services" icon="server" href="/concepts/architecture">
+    Backend service integration
+  </Card>
+</CardGroup>

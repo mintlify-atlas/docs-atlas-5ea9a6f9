@@ -1,0 +1,199 @@
+---
+title: 'Security Components'
+description: 'Authentication and password management components'
+icon: 'shield-halved'
+---
+
+## Overview
+
+The security module provides components for user authentication, password management, and access control. These components handle user login, password changes, and account recovery.
+
+## Security Components
+
+<CardGroup cols={3}>
+  <Card title="Login" icon="right-to-bracket">
+    User authentication and session management
+  </Card>
+  <Card title="Change Password" icon="key">
+    Secure password update for authenticated users
+  </Card>
+  <Card title="Password Recovery" icon="unlock">
+    Account recovery and password reset
+  </Card>
+</CardGroup>
+
+## IdentificacionComponent
+
+The main authentication component that handles user login and session initialization.
+
+**Selector:** `app-identificacion`
+
+**Location:** `src/app/modulos/seguridad/identificacion/`
+
+**Purpose:** 
+- User login form
+- Credential validation
+- Session token management
+- Redirect to dashboard after successful authentication
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-identificacion',
+  templateUrl: './identificacion.component.html',
+  styleUrls: ['./identificacion.component.css']
+})
+export class IdentificacionComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### Key Features
+
+- Form-based authentication
+- Input validation for username and password
+- Error handling for invalid credentials
+- Session management integration
+
+## CambiarClaveComponent
+
+Component for authenticated users to change their password.
+
+**Selector:** `app-cambiar-clave`
+
+**Location:** `src/app/modulos/seguridad/cambiar-clave/`
+
+**Purpose:**
+- Secure password change for logged-in users
+- Old password verification
+- New password validation
+- Password strength requirements
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-cambiar-clave',
+  templateUrl: './cambiar-clave.component.html',
+  styleUrls: ['./cambiar-clave.component.css']
+})
+export class CambiarClaveComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### Workflow
+
+1. User enters current password
+2. User provides new password
+3. User confirms new password
+4. System validates password requirements
+5. Password is updated securely
+6. User receives confirmation
+
+## RecuperarClaveComponent
+
+Component for users to recover their account when they've forgotten their password.
+
+**Selector:** `app-recuperar-clave`
+
+**Location:** `src/app/modulos/seguridad/recuperar-clave/`
+
+**Purpose:**
+- Account recovery workflow
+- Email-based password reset
+- Verification code validation
+- New password setup
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-recuperar-clave',
+  templateUrl: './recuperar-clave.component.html',
+  styleUrls: ['./recuperar-clave.component.css']
+})
+export class RecuperarClaveComponent implements OnInit {
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+}
+```
+
+### Recovery Process
+
+1. User enters their email address
+2. System sends recovery code to email
+3. User enters verification code
+4. User creates new password
+5. Account access is restored
+
+## Security Best Practices
+
+These components implement several security best practices:
+
+<AccordionGroup>
+  <Accordion title="Password Requirements">
+    - Minimum length validation
+    - Complexity requirements (uppercase, lowercase, numbers, special characters)
+    - Password confirmation matching
+    - Prevention of common passwords
+  </Accordion>
+
+  <Accordion title="Session Management">
+    - Secure token storage
+    - Automatic session expiration
+    - Token refresh mechanisms
+    - Logout functionality
+  </Accordion>
+
+  <Accordion title="Error Handling">
+    - Generic error messages to prevent information disclosure
+    - Rate limiting on authentication attempts
+    - Account lockout after multiple failed attempts
+    - Secure error logging
+  </Accordion>
+
+  <Accordion title="Data Protection">
+    - HTTPS-only communication
+    - Password hashing (never stored in plain text)
+    - Secure cookie attributes
+    - CSRF protection
+  </Accordion>
+</AccordionGroup>
+
+## Component Integration
+
+The security components work together to provide a complete authentication system:
+
+```mermaid
+graph TD
+    A[User] --> B[IdentificacionComponent]
+    B --> C{Authenticated?}
+    C -->|Yes| D[Dashboard]
+    C -->|No| E[Error Message]
+    A --> F[RecuperarClaveComponent]
+    F --> G[Email Verification]
+    G --> H[Password Reset]
+    D --> I[CambiarClaveComponent]
+    I --> J[Update Password]
+```
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Authentication Service" icon="server" href="/concepts/architecture">
+    Backend authentication and session management
+  </Card>
+  <Card title="Guards" icon="shield" href="/concepts/routing">
+    Route protection and access control
+  </Card>
+</CardGroup>
