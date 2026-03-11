@@ -1,0 +1,121 @@
+{
+  "projectType": "frontend",
+  "projectName": "Mascota Feliz",
+  "projectDescription": "Angular application for managing pet business operations including users, products, and orders",
+  "theme": "mint",
+  "primaryColor": "#3cbcab",
+  "lightColor": "#349b8b",
+  "darkColor": "#949494",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/architecture",
+              "concepts/modules",
+              "concepts/routing"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/overview",
+              "components/administration",
+              "components/security",
+              "components/orders",
+              "components/layout"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/setup",
+              "development/building",
+              "development/testing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Component Reference",
+        "groups": [
+          {
+            "group": "Administration",
+            "pages": [
+              "reference/usuarios/crear-usuario",
+              "reference/usuarios/buscar-usuario",
+              "reference/usuarios/editar-usuario",
+              "reference/usuarios/eliminar-usuario",
+              "reference/productos/crear-producto",
+              "reference/productos/buscar-producto",
+              "reference/productos/editar-producto",
+              "reference/productos/eliminar-producto"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "reference/seguridad/identificacion",
+              "reference/seguridad/cambiar-clave",
+              "reference/seguridad/recuperar-clave"
+            ]
+          },
+          {
+            "group": "Orders",
+            "pages": [
+              "reference/pedidos/asignar-pedido"
+            ]
+          },
+          {
+            "group": "Layout",
+            "pages": [
+              "reference/plantilla/navbar",
+              "reference/plantilla/footer",
+              "reference/plantilla/inicio"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "User management (CRUD operations)",
+    "Product catalog management",
+    "Order assignment and processing",
+    "User authentication and security",
+    "Modular Angular architecture",
+    "Responsive layout with navbar and footer"
+  ],
+  "publicApiSurface": [
+    "AppComponent",
+    "NavbarComponent",
+    "FooterComponent",
+    "InicioComponent",
+    "CrearUsuarioComponent",
+    "BuscarUsuarioComponent",
+    "EditarUsuarioComponent",
+    "EliminarUsuarioComponent",
+    "CrearProductoComponent",
+    "BuscarProductoComponent",
+    "EditarProductoComponent",
+    "EliminarProductoComponent",
+    "IdentificacionComponent",
+    "CambiarClaveComponent",
+    "RecuperarClaveComponent",
+    "AsignarPedidoComponent",
+    "AdministracionModule",
+    "SeguridadModule",
+    "PedidosModule"
+  ]
+}
